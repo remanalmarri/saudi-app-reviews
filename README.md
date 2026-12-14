@@ -1,9 +1,9 @@
 # What Makes Saudi App Users Unhappy? Predicting Negative Google Play Reviews
 
-CS3072 – Data Science Using Python · Final Project · Fall 2026
-Team: Reman Almarri (S24109297) · Ghaliah Badokhon (S24109427) · Sarah Alharbi (S23108381) · Ward Shakir (S24109277)
-
-Effat University, College of Engineering · Repository: https://github.com/remanalmarri/saudi-app-reviews
+**Course:** CS3072 – Data Science Using Python · Final Project · Fall 2026  
+**Institution:** Effat University, College of Engineering  
+**Team:** Reman Almarri (S24109297) · Ghaliah Badokhon (S24109427) · Sarah Alharbi (S23108381) · Ward Shakir (S24109277)  
+**Report:** [`report.ipynb`](report.ipynb)
 
 We collected reviews of popular Saudi apps (government services, food delivery, banking, transport, shopping) from the **Saudi Google Play Store** and built a classification model that predicts whether a review is **negative (1–2 stars)**. We then use permutation importance and partial dependence plots to see which factors drive negative reviews, and compare government apps with commercial ones.
 
@@ -27,7 +27,7 @@ python collect_reviews.py        # only needed to re-collect; data/ already cont
 jupyter notebook report.ipynb    # Kernel -> Restart & Run All
 ```
 
-Data were collected on **9 December 2026** with `google-play-scraper` (Saudi store, `country="sa"`, `lang="ar"`, newest reviews first). Reviewer names and profile pictures were **not** collected.
+Data were collected on **9 December 2026** with `google-play-scraper` (Saudi store, `country="sa"`, `lang="ar"`, newest reviews first). Reviewer names and profile pictures were **not** collected. Review texts are in the original language written by users (mostly Arabic); all code, documentation and analysis are in English.
 
 **What we got:** 3,000 newest reviews each for 10 apps (30,000 reviews): Absher, Tawakkalna, Sehhaty, Nafath (government), HungerStation, Jahez, Mrsool (food delivery), Al Rajhi (banking), Careem (transport) and noon (shopping). stc bank is listed in `collect_reviews.py` but returned **0 reviews** from the Saudi store, so it has a row in `apps.csv` but no reviews. Google Play returned no metadata for Tawakkalna (empty fields in `apps.csv`).
 
@@ -102,18 +102,18 @@ Then run `python3 collect_reviews.py` again.
 | `avg_word_length` | continuous | Characters ÷ words |
 | `emoji_count` | discrete | Number of emoji |
 | `exclamation_count` | discrete | Number of `!` |
-| `question_count` | discrete | Number of `?` or `؟` |
+| `question_count` | discrete | Number of question marks (Latin or Arabic) |
 | `digit_count` | discrete | Number of digits |
-| `has_elongation` | binary | A character repeated 3+ times (e.g. "سيييء") |
+| `has_elongation` | binary | A character repeated 3+ times (e.g. "baaad") |
 | `arabic_ratio` | continuous | Share of characters that are Arabic letters |
 | `language` | categorical | `arabic`, `english`, `mixed`, or `none` (emoji/numbers only) |
-| `kw_update` | binary | Mentions updates (تحديث / update) |
+| `kw_update` | binary | Mentions updates (Arabic or English) |
 | `kw_login` | binary | Mentions login, registration, Nafath, OTP |
 | `kw_crash` | binary | Mentions crashing, freezing, errors, "won't open" |
 | `kw_slow` | binary | Mentions slowness |
 | `kw_money` | binary | Mentions money, payment, fees, refunds |
 | `kw_support` | binary | Mentions customer service or support |
-| `kw_praise` | binary | Contains praise words (ممتاز، رائع، شكرا، good …) |
+| `kw_praise` | binary | Contains praise words ("excellent", "wonderful", "thanks", "good" …, in Arabic or English) |
 | `thumbs_up_count` | discrete | Helpful votes |
 | `hour` | discrete 0–23 | Hour the review was posted |
 | `day_of_week` | categorical | Day the review was posted |
