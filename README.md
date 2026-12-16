@@ -130,3 +130,5 @@ Then run `python3 collect_reviews.py` again.
 
 ## Data source and license
 Reviews are public Google Play content collected for non-commercial academic research. Only aggregate results are reported; no reviewer identities are stored.
+
+Galiah Badokhon: Introducion + related work
