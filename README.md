@@ -42,6 +42,8 @@ Data were collected on **9 December 2026** with `google-play-scraper` (Saudi sto
 | Most important predictor | praise words (`kw_praise`) |
 | Negative share by sector | government 16%, banking 18%, shopping 32%, food delivery 47%, transport 49% |
 
+**Discussion:** Government apps receive the fewest negative reviews (16%), while transport and food delivery apps receive the most (49% and 47%, respectively). The model outperforms the 0.69 baseline with an accuracy of 0.84 and captures 87% of negative reviews, with praise words as the strongest predictor.
+
 ### Troubleshooting (macOS)
 If every app fails with `CERTIFICATE_VERIFY_FAILED` or another SSL error, Python cannot verify secure websites yet. Fix it once with:
 ```bash
