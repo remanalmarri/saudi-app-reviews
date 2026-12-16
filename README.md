@@ -14,6 +14,8 @@ We collected reviews of popular Saudi apps (government services, food delivery, 
 ├── requirements.txt       Python packages
 ├── collect_reviews.py     data collection script (run once)
 ├── report.ipynb           final report: runs top-to-bottom to reproduce every result
+├── presentation/
+│   └── final_presentation.pdf   final presentation slides
 └── data/
     ├── raw_reviews.csv    raw reviews exactly as collected (one row per review)
     └── apps.csv           app metadata at collection time (one row per app)
